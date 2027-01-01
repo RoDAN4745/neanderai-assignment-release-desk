@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { releases } from './releases';
 import type { Status } from './releases';
 import { resetReviews, useReviews } from './reviews';
-import { statusCounts } from './lifecycle';
+import { resetSeen } from './notices';
 import { ReleaseList } from './ReleaseList';
 import { ReleaseDetail } from './ReleaseDetail';
 import { Sidebar } from './Sidebar';
@@ -65,7 +65,6 @@ export function App() {
 
   const release = releases.find(({ id }) => route === `#/releases/${id}`);
   const isOverview = route === '' || route === '#/';
-  const counts = statusCounts(reviews);
 
   useScrollReveal(main, revealSelector, route);
 
@@ -157,6 +156,7 @@ export function App() {
   function resetDemo() {
     if (!window.confirm('Reset the demo? This clears your review decisions and comments, which are saved only in this browser.')) return;
     resetReviews();
+    resetSeen();
     setSearch('');
     setFilter('');
     setArea('');
@@ -207,7 +207,6 @@ export function App() {
         <TopBar
           search={search}
           onSearch={handleSearch}
-          pending={counts['Pending review']}
           onQueue={() => {
             setFilter('Pending review');
             showList('releases');

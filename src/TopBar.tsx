@@ -1,16 +1,16 @@
-import { BellIcon, MenuIcon, SearchIcon } from './icons';
+import { MenuIcon, SearchIcon } from './icons';
+import { Notifications } from './Notifications';
 import { Brand } from './Sidebar';
 import { Avatar } from './ui';
 
 interface TopBarProps {
   search: string;
   onSearch: (value: string) => void;
-  pending: number;
   onQueue: () => void;
   onMenu: () => void;
 }
 
-export function TopBar({ search, onSearch, pending, onQueue, onMenu }: TopBarProps) {
+export function TopBar({ search, onSearch, onQueue, onMenu }: TopBarProps) {
   return (
     <header className="topbar">
       <button type="button" className="icon-button menu-button" aria-label="Open menu" onClick={onMenu}>
@@ -35,15 +35,7 @@ export function TopBar({ search, onSearch, pending, onQueue, onMenu }: TopBarPro
         />
       </div>
 
-      <button
-        type="button"
-        className="icon-button bell-button"
-        onClick={onQueue}
-        aria-label={pending > 0 ? `Review queue: ${pending} waiting on you` : 'Review queue: nothing waiting on you'}
-      >
-        <BellIcon />
-        {pending > 0 && <span className="bell-dot" aria-hidden="true" />}
-      </button>
+      <Notifications onQueue={onQueue} />
 
       <div className="profile">
         <Avatar name="You" size="profile" />

@@ -832,6 +832,208 @@ button {
   width: 8px;
 }
 
+.bell-button[data-open] {
+  background: var(--brand-tint);
+  border-color: var(--next-line);
+  color: var(--brand-ink);
+}
+
+/* Notifications: a popover under the bell. Its list scrolls; the heading and footer stay put. */
+.notifications {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 2px 6px rgb(26 26 26 / 0.05),
+    0 28px 56px -30px rgb(26 26 26 / 0.4);
+  color: var(--text);
+  flex-direction: column;
+  inset: auto;
+  margin: 0;
+  max-height: min(560px, calc(100dvh - 90px));
+  outline: none;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  right: var(--notice-right, 16px);
+  top: var(--notice-top, 64px);
+  transform-origin: calc(100% - 22px) 0;
+  width: min(400px, calc(100vw - 32px));
+}
+
+.notifications:popover-open {
+  animation: notice-pop 260ms var(--ease-out);
+  display: flex;
+}
+
+@keyframes notice-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+.notice-head {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 16px 18px 14px;
+}
+
+.notice-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.notice-sub {
+  color: var(--subtle);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
+.notice-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px 8px;
+  scrollbar-width: thin;
+}
+
+/* Each priority's heading sticks to the top while its items scroll under it. */
+.notice-group-head {
+  align-items: center;
+  background: var(--surface);
+  display: flex;
+  font-size: 0.75rem;
+  font-weight: 650;
+  gap: 8px;
+  padding: 12px 10px 6px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.notice-group-count {
+  background: var(--tile);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+}
+
+.notice-list {
+  display: grid;
+  gap: 2px;
+}
+
+.notifications:popover-open .notice-list > li {
+  animation: rise 360ms var(--ease-out) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 30ms);
+}
+
+.notice {
+  align-items: start;
+  border-radius: var(--radius-md);
+  color: inherit;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 22px minmax(0, 1fr);
+  padding: 10px 12px 10px 10px;
+  position: relative;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.notice:hover {
+  background: var(--tile);
+}
+
+.notice .avatar {
+  margin-top: 1px;
+}
+
+/* New since you last opened the panel: an orange dot. */
+.notice[data-fresh]::after {
+  background: var(--brand);
+  border-radius: 999px;
+  content: '';
+  height: 7px;
+  position: absolute;
+  right: 12px;
+  top: 15px;
+  width: 7px;
+}
+
+.notice-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-right: 14px;
+}
+
+.notice-line {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.notice-line strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.notice-text {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--text-2);
+  display: -webkit-box;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.notice-meta {
+  align-items: center;
+  color: var(--subtle);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  gap: 4px 10px;
+}
+
+.notice-empty {
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding: 28px 12px;
+  text-align: center;
+}
+
+.notice-foot {
+  border-top: 1px solid var(--hairline);
+  padding: 8px;
+}
+
+.notice-foot-button {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--brand-ink);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  min-height: 40px;
+  transition: background-color var(--duration-fast) ease;
+  width: 100%;
+}
+
+.notice-foot-button:hover {
+  background: var(--brand-tint);
+}
+
 .profile {
   align-items: center;
   display: flex;
@@ -2736,6 +2938,13 @@ button {
 
   .profile-text {
     display: none;
+  }
+
+  .notifications {
+    left: 12px;
+    max-height: calc(100dvh - 80px);
+    right: 12px;
+    width: auto;
   }
 
   .avatar[data-size='profile'] {

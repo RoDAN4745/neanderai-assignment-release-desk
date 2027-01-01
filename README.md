@@ -47,6 +47,16 @@ My redesign of the Release Desk starter for the Neander design engineering assig
   - After a decision, a result message links to the next release waiting on you.
 - On phones, a bar pinned to the bottom of the screen jumps to the form.
 
+**Notifications**
+- The bell opens a scrollable panel built from data the app already has:
+  - a review request for each release waiting on you
+  - the seeded feedback
+  - the decisions you make
+- It's grouped by priority (High, Medium, Low). In each group, review requests come first (soonest due), then the newest updates.
+- New items keep an orange dot until you've opened the panel, and the bell's dot clears once you've seen them.
+- Picking an item opens that release. A footer button shows the releases waiting on you.
+- It's a native popover, so Escape, clicking outside and focus return work as expected. On phones it spans the screen.
+
 **Layout, colour and type**
 - The sidebar now holds only the product areas and **Reset demo data**. Its status views only repeated the tabs. Below 1024px it becomes a drawer.
 - The palette is white, #FF6600 and #1A1A1A, set in Inter.
@@ -64,7 +74,7 @@ My redesign of the Release Desk starter for the Neander design engineering assig
 - **Button contrast.** White text on the #FF6600 buttons is 2.9:1, under the WCAG AA 4.5:1 for text that size. Near-black text (5.9:1) or a deeper orange would fix it. I kept the brand orange for now.
 - **Browsers.** Tested in Chromium (Edge and the Claude app's browser) from 320 to 1920px wide. Not tested in Safari or Firefox. No screen-reader pass beyond checking roles, labels and focus order.
 - **Tests.** There are no automated tests.
-- **No backend, as the brief asks.** Decisions and comments live in this browser's localStorage. The bell only filters to pending reviews, and the team avatars are decorative.
+- **No backend, as the brief asks.** Decisions, comments and which notifications you've seen live in this browser's localStorage. Review requests have no recorded send time in the data, so they're ordered by due date. The team avatars are decorative.
 
 ## Run it
 
