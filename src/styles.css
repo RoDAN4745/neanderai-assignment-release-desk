@@ -2566,6 +2566,17 @@ button {
   .tab .icon {
     display: none;
   }
+
+  /* Narrower fixed columns, and titles wrap rather than cut off. */
+  .release-columns,
+  .release-row {
+    column-gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 124px 98px 78px 96px;
+  }
+
+  .row-link {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 1360px) {
