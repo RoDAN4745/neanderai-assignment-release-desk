@@ -3,11 +3,11 @@ import type { Comment, Decision, Release } from './releases';
 
 const storageKey = 'release-desk-reviews-v1';
 
-interface Review extends Comment {
+export interface Review extends Comment {
   decision: Decision;
 }
 
-type Reviews = Record<string, Review[]>;
+export type Reviews = Record<string, Review[]>;
 
 function readReviews(): Reviews {
   try {
